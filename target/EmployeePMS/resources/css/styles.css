@@ -1,0 +1,24 @@
+:root{
+  --primary:#2b6cb0;
+  --muted:#6b7280;
+  --card-bg:#fff;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, Arial, sans-serif; background:#f6f8fb; color:#253046; margin:0}
+.app-header{background:linear-gradient(90deg,var(--primary),#2c7a7b); color:#fff; padding:14px 18px}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center}
+.brand{font-weight:700;font-size:18px;color:#fff;text-decoration:none;margin-right:24px}
+.nav-links{display:flex;gap:12px}
+.nav-link{color:rgba(255,255,255,0.92); text-decoration:none}
+.header-actions{margin-left:12px}
+.nav-link.active{font-weight:700; text-decoration:underline}
+
+.reviews-table{width:100%; border-collapse:collapse; margin-top:12px}
+.reviews-table th, .reviews-table td{padding:8px 10px; border-bottom:1px solid #eef2f7; text-align:left}
+.reviews-table th{background:#f3f7fb; color:var(--muted); font-weight:600}
+.container{max-width:1100px;margin:20px auto;padding:20px;background:var(--card-bg);border-radius:8px;box-shadow:0 10px 30px rgba(2,6,23,.06)}
+.form-grid{display:grid;grid-template-columns:160px 1fr;gap:10px 16px;align-items:center}
+input,textarea,select{padding:8px;border:1px solid #e6e9ee;border-radius:6px;background:#fff}
+.btn{background:var(--primary);color:#fff;padding:8px 14px;border-radius:6px;border:none;cursor:pointer}
+.panel{padding:12px;background:#fbfeff;border-radius:6px;border:1px solid #eef5fb}
+@media(max-width:800px){ .form-grid{grid-template-columns:1fr} .header-inner{flex-direction:column;align-items:flex-start} }

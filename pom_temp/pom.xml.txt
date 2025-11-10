@@ -1,0 +1,57 @@
+project xmlns=httpmaven.apache.orgPOM4.0.0
+  xmlnsxsi=httpwww.w3.org2001XMLSchema-instance
+  xsischemaLocation=httpmaven.apache.orgPOM4.0.0
+                      httpmaven.apache.orgxsdmaven-4.0.0.xsd
+  modelVersion4.0.0modelVersion
+  groupIdcom.examplegroupId
+  artifactIdEmployeePMSartifactId
+  version1.0-SNAPSHOTversion
+  packagingwarpackaging
+
+  properties
+    maven.compiler.source11maven.compiler.source
+    maven.compiler.target11maven.compiler.target
+  properties
+
+  dependencies
+    !-- JSF --
+    dependency
+      groupIdorg.glassfishgroupId
+      artifactIdjakarta.facesartifactId
+      version2.3.9version
+    dependency
+
+    !-- Hibernate (core) --
+    dependency
+      groupIdorg.hibernategroupId
+      artifactIdhibernate-coreartifactId
+      version6.1.7.Finalversion
+    dependency
+
+    !-- H2 DB (fast demo) --
+    dependency
+      groupIdcom.h2databasegroupId
+      artifactIdh2artifactId
+      version2.1.214version
+    dependency
+
+    !-- Servlet API (provided by container) --
+    dependency
+      groupIdjavax.servletgroupId
+      artifactIdjavax.servlet-apiartifactId
+      version4.0.1version
+      scopeprovidedscope
+    dependency
+
+    !-- Bean Validation API (optional) --
+    dependency
+      groupIdjavax.validationgroupId
+      artifactIdvalidation-apiartifactId
+      version2.0.1.Finalversion
+    dependency
+  dependencies
+
+  build
+    finalNameEmployeePMSfinalName
+  build
+project

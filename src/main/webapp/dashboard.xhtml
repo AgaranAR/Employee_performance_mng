@@ -1,0 +1,61 @@
+<ui:composition template="/templates/layout.xhtml"
+                                xmlns="http://www.w3.org/1999/xhtml"
+                                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:define name="title">Dashboard</ui:define>
+
+    <ui:define name="content">
+        <h:form>
+            <h1>Dashboard</h1>
+            <div class="panel">
+                <div style="display:flex;gap:12px;flex-wrap:wrap">
+                    <h:link value="Add Employee" outcome="/addEmployee.xhtml" styleClass="btn" rendered="#{loginBean.loggedIn}" />
+                    <h:link value="Add Review" outcome="/review.xhtml" styleClass="btn" rendered="#{loginBean.loggedIn}" />
+                    <h:link value="Reviews" outcome="/reviews.xhtml" styleClass="btn" rendered="#{loginBean.loggedIn}" />
+                    <h:commandButton value="Logout" action="#{loginBean.logout}" styleClass="btn" rendered="#{loginBean.loggedIn}" />
+                </div>
+            </div>
+
+            <h2>Notifications</h2>
+            <div class="panel">
+                <ui:repeat value="#{notificationBean.notifications}" var="note">
+                    <div>#{note}</div>
+                </ui:repeat>
+            </div>
+
+            <h2>Search Employees</h2>
+            <div class="panel">
+                <div class="form-grid">
+                    <h:outputLabel value="Name" />
+                    <h:inputText value="#{searchBean.q}" />
+                    <h:outputLabel value="Role" />
+                    <h:selectOneMenu value="#{searchBean.role}">
+                        <f:selectItem itemLabel="Any" itemValue="" />
+                        <f:selectItems value="#{employeeBean.roles}" />
+                    </h:selectOneMenu>
+
+                    <h:outputLabel value="Min Salary" />
+                    <h:inputText value="#{searchBean.minSalary}" />
+                    <h:outputLabel value="Max Salary" />
+                    <h:inputText value="#{searchBean.maxSalary}" />
+
+                    <h:outputLabel />
+                    <h:commandButton value="Search" />
+                </div>
+            </div>
+
+            <h2>Results</h2>
+            <div class="panel">
+                <h:dataTable value="#{searchBean.results}" var="emp" styleClass="reviews-table">
+                    <h:column><f:facet name="header">ID</f:facet>#{emp.id}</h:column>
+                    <h:column><f:facet name="header">Name</f:facet>#{emp.fullName}</h:column>
+                    <h:column><f:facet name="header">Role</f:facet>#{emp.role}</h:column>
+                    <h:column><f:facet name="header">Salary</f:facet>#{emp.salary}</h:column>
+                </h:dataTable>
+            </div>
+        </h:form>
+    </ui:define>
+
+</ui:composition>
